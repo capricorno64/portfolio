@@ -87,24 +87,37 @@ function renderRecipeCards(recipes) {
         const label = document.createElement('p');
         const heading = document.createElement('h3');
         const link = document.createElement('a');
-        const description = document.createElement('p');
+        const sourceLink = document.createElement('a');
+        const recipeUrl = recipe.url || `https://www.google.com/search?q=${encodeURIComponent(recipe.searchQuery || recipe.title)}`;
 
         card.className = 'recipe-card';
         image.src = `ricette/${encodeURIComponent(recipe.image)}`;
         image.alt = recipe.title;
         image.loading = 'lazy';
         image.decoding = 'async';
+        image.addEventListener('error', () => {
+            const fallback = document.createElement('span');
+            fallback.className = 'recipe-image-fallback';
+            fallback.setAttribute('aria-hidden', 'true');
+            fallback.textContent = '✦';
+            image.replaceWith(fallback);
+        });
         info.className = 'recipe-info';
         label.className = 'card-label';
-        label.textContent = 'RICETTA · PDF';
-        link.href = `ricette/${encodeURIComponent(recipe.pdf)}`;
+        label.textContent = `RICETTA · ${recipe.source}`;
+        link.href = recipeUrl;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = recipe.title;
-        description.textContent = 'Apri la ricetta in PDF ↗';
+        sourceLink.className = 'recipe-source-link';
+        sourceLink.href = recipeUrl;
+        sourceLink.target = '_blank';
+        sourceLink.rel = 'noopener noreferrer';
+        sourceLink.setAttribute('aria-label', `${recipe.url ? 'Apri la pagina originale' : 'Cerca la pagina originale'}: ${recipe.title}`);
+        sourceLink.textContent = recipe.url ? 'Pagina originale ↗' : 'Cerca la pagina originale ↗';
 
         heading.append(link);
-        info.append(label, heading, description);
+        info.append(label, heading, sourceLink);
         card.append(image, info);
         recipeGrid.append(card);
     });
