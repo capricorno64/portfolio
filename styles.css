@@ -162,8 +162,6 @@ h2 { margin-bottom: 24px; font-size: clamp(34px, 4vw, 49px); line-height: 1.22; 
 .recipe-card h3 { margin: 0; font-size: 18px; }
 .recipe-card h3 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .2s ease; }
 .recipe-card h3 a:hover, .recipe-card h3 a:focus-visible { text-decoration-color: var(--rust); }
-.recipe-source-link { display: inline-block; margin-top: 8px; color: var(--rust-dark); font-size: 10px; text-decoration: none; }
-.recipe-source-link:hover, .recipe-source-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .recipe-details summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; list-style: none; }
 .recipe-details summary::-webkit-details-marker { display: none; }
 .recipe-details summary h3 { margin: 0; font-size: clamp(22px, 2.5vw, 29px); }

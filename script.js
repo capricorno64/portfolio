@@ -87,7 +87,6 @@ function renderRecipeCards(recipes) {
         const label = document.createElement('p');
         const heading = document.createElement('h3');
         const link = document.createElement('a');
-        const sourceLink = document.createElement('a');
         const recipeUrl = recipe.url || `https://www.google.com/search?q=${encodeURIComponent(recipe.searchQuery || recipe.title)}`;
 
         card.className = 'recipe-card';
@@ -109,15 +108,9 @@ function renderRecipeCards(recipes) {
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
         link.textContent = recipe.title;
-        sourceLink.className = 'recipe-source-link';
-        sourceLink.href = recipeUrl;
-        sourceLink.target = '_blank';
-        sourceLink.rel = 'noopener noreferrer';
-        sourceLink.setAttribute('aria-label', `${recipe.url ? 'Apri la pagina originale' : 'Cerca la pagina originale'}: ${recipe.title}`);
-        sourceLink.textContent = recipe.url ? 'Pagina originale ↗' : 'Cerca la pagina originale ↗';
 
         heading.append(link);
-        info.append(label, heading, sourceLink);
+        info.append(label, heading);
         card.append(image, info);
         recipeGrid.append(card);
     });
