@@ -136,15 +136,16 @@ h2 { margin-bottom: 24px; font-size: clamp(34px, 4vw, 49px); line-height: 1.22; 
 .photo-item figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 40px 15px 13px; background: linear-gradient(transparent, rgba(20, 19, 17, .55)); color: white; font-size: 15px; }
 .photo-item[data-photo-album] { cursor: zoom-in; }
 
-.photo-lightbox { width: min(1100px, calc(100% - 32px)); max-height: calc(100vh - 32px); padding: 18px; border: 0; background: #171512; color: white; }
+.photo-lightbox { width: min(1100px, calc(100% - 32px)); height: min(900px, calc(100vh - 32px)); max-height: calc(100vh - 32px); padding: 18px; overflow: hidden; border: 0; background: #171512; color: white; }
+.photo-lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 12px; }
 .photo-lightbox::backdrop { background: rgba(0, 0, 0, .82); }
 .photo-lightbox-bar, .photo-lightbox-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .photo-lightbox-bar h2 { margin: 0; font-size: 20px; }
 .photo-lightbox-close { width: 38px; height: 38px; border: 0; background: transparent; color: white; font-size: 32px; line-height: 1; cursor: pointer; }
-.photo-lightbox-stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: 10px; height: min(72vh, 720px); margin: 12px 0; }
-.photo-lightbox-stage img { width: 100%; height: 100%; object-fit: contain; }
+.photo-lightbox-stage { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; min-height: 0; gap: 10px; margin: 0; overflow: hidden; }
+.photo-lightbox-stage img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .photo-lightbox-nav { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: rgba(0,0,0,.35); color: white; font-size: 32px; cursor: pointer; }
-.photo-lightbox-footer { align-items: flex-start; }
+.photo-lightbox-footer { align-items: flex-start; min-height: 58px; }
 .photo-lightbox-thumbs { display: flex; justify-content: flex-end; gap: 8px; overflow-x: auto; }
 .photo-lightbox-thumbs button { flex: 0 0 58px; width: 58px; height: 58px; padding: 0; border: 2px solid transparent; background: transparent; cursor: pointer; }
 .photo-lightbox-thumbs button.is-active { border-color: white; }
@@ -283,8 +284,8 @@ h2 { margin-bottom: 24px; font-size: clamp(34px, 4vw, 49px); line-height: 1.22; 
     .photo-item { height: 180px; }
     .photo-item.photo-tall { height: 240px; grid-column: 1 / -1; }
     .photo-item figcaption { padding: 35px 10px 10px; font-size: 15px; }
-    .photo-lightbox { width: calc(100% - 16px); padding: 12px; }
-    .photo-lightbox-stage { grid-template-columns: 34px minmax(0, 1fr) 34px; height: 65vh; gap: 4px; }
+    .photo-lightbox { width: calc(100% - 16px); height: calc(100vh - 16px); max-height: calc(100vh - 16px); padding: 12px; }
+    .photo-lightbox-stage { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 4px; }
     .photo-lightbox-nav { width: 34px; height: 34px; font-size: 26px; }
     .photo-lightbox-thumbs button { flex-basis: 48px; width: 48px; height: 48px; }
     .music-subsection + .music-subsection { margin-top: 38px; }
