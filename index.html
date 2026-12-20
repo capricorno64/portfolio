@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="music-data.js" defer></script>
     <script src="recipes-data.js" defer></script>
+    <script src="photos-data.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -154,9 +155,9 @@
                         <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e" alt="Lago di montagna tra le cime" loading="lazy">
                         <figcaption>Fuori dai soliti percorsi</figcaption>
                     </figure>
-		-->			
-                    <figure class="photo-item">
-                        <img src="assets\foto\pescasseroli 2026\IMG_20261206_141038469_HDR.jpg?auto=format&amp;fit=crop&amp;w=700&amp;q=85" alt="Pescasseroli 2026" loading="lazy">
+        -->
+                    <figure class="photo-item" data-photo-album="pescasseroli 2026" role="button" tabindex="0" aria-label="Apri tutte le foto di Pescasseroli 2026">
+                        <img src="assets/foto/pescasseroli 2026/IMG_20261206_141038469_HDR.jpg" alt="Pescasseroli 2026" loading="lazy">
                         <figcaption>Pescasseroli 2026</figcaption>
                     </figure>
                 </div>
@@ -237,6 +238,22 @@
             </div>
         </section>
     </main>
+
+    <dialog class="photo-lightbox" id="photo-lightbox" aria-labelledby="photo-lightbox-title">
+        <div class="photo-lightbox-bar">
+            <h2 id="photo-lightbox-title">Fotografie</h2>
+            <button class="photo-lightbox-close" type="button" aria-label="Chiudi galleria">×</button>
+        </div>
+        <div class="photo-lightbox-stage">
+            <button class="photo-lightbox-nav photo-lightbox-prev" type="button" aria-label="Foto precedente">‹</button>
+            <img id="photo-lightbox-image" src="" alt="">
+            <button class="photo-lightbox-nav photo-lightbox-next" type="button" aria-label="Foto successiva">›</button>
+        </div>
+        <div class="photo-lightbox-footer">
+            <span id="photo-lightbox-count"></span>
+            <div class="photo-lightbox-thumbs" id="photo-lightbox-thumbs"></div>
+        </div>
+    </dialog>
 
     <footer class="site-footer">
         <a class="wordmark" href="#inizio">[Il tuo nome]<span>.</span></a>
